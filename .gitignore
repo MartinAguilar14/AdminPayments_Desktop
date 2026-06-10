@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+
+# Build
+[Bb]in/
+[Oo]bj/
+
+# Archivos de usuario
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# Publicaciones
+publish/
+
+# Resultados de pruebas
+TestResults/
+
+# SQL Server LocalDB
+*.mdf
+*.ldf
+
+# Windows
+Thumbs.db
+Desktop.ini

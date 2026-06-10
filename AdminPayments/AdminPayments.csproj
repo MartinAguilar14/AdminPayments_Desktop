@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{AE509531-F708-4616-AC8E-DA7F52218EB0}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>AdminPayments</RootNamespace>
+    <AssemblyName>AdminPayments</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>icons8-gestión-de-recursos-68.ico.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ClosedXML, Version=0.105.0.0, Culture=neutral, PublicKeyToken=fd1eb21b62ae805b, processorArchitecture=MSIL">
+      <HintPath>..\packages\ClosedXML.0.105.0\lib\netstandard2.0\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML.Parser, Version=1.0.0.0, Culture=neutral, PublicKeyToken=1d5f7376574c51ec, processorArchitecture=MSIL">
+      <HintPath>..\packages\ClosedXML.Parser.2.0.0\lib\netstandard2.0\ClosedXML.Parser.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=3.1.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.3.1.1\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml.Framework, Version=3.1.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.Framework.3.1.1\lib\net46\DocumentFormat.OpenXml.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelNumberFormat, Version=1.1.0.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelNumberFormat.1.1.0\lib\net20\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis, Version=1.74.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.1.74.0\lib\net462\Google.Apis.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Auth, Version=1.74.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Auth.1.74.0\lib\net462\Google.Apis.Auth.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Core, Version=1.74.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Core.1.74.0\lib\net462\Google.Apis.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Drive.v3, Version=1.74.0.4135, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Apis.Drive.v3.1.74.0.4135\lib\net462\Google.Apis.Drive.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Krypton.Ribbon, Version=100.26.1.19, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Ribbon.100.26.1.19\lib\net472\Krypton.Ribbon.dll</HintPath>
+    </Reference>
+    <Reference Include="Krypton.Toolkit, Version=100.26.1.19, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.100.26.1.19\lib\net472\Krypton.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="RBush, Version=4.0.0.0, Culture=neutral, PublicKeyToken=c77e27b81f4d0187, processorArchitecture=MSIL">
+      <HintPath>..\packages\RBush.Signed.4.0.0\lib\net47\RBush.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.Fonts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=d998eea7b14cab13, processorArchitecture=MSIL">
+      <HintPath>..\packages\SixLabors.Fonts.1.0.0\lib\netstandard2.0\SixLabors.Fonts.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=10.0.0.3, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Configuration.ConfigurationManager.10.0.3\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.7.0\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\GoogleDriveService.cs" />
+    <Compile Include="Classes\PagosPorCobrador.cs" />
+    <Compile Include="Forms\AltaClientesForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AltaClientesForms.Designer.cs">
+      <DependentUpon>AltaClientesForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AltaCobradorForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AltaCobradorForms.Designer.cs">
+      <DependentUpon>AltaCobradorForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AltaPagosForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AltaPagosForms.Designer.cs">
+      <DependentUpon>AltaPagosForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AltaPrestamos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AltaPrestamos.Designer.cs">
+      <DependentUpon>AltaPrestamos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AltaUsuariosForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AltaUsuariosForms.Designer.cs">
+      <DependentUpon>AltaUsuariosForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ClientesForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ClientesForms.Designer.cs">
+      <DependentUpon>ClientesForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CobradoresForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CobradoresForms.Designer.cs">
+      <DependentUpon>CobradoresForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CorteDeCajaForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CorteDeCajaForms.Designer.cs">
+      <DependentUpon>CorteDeCajaForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CorteDeCajaWebForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CorteDeCajaWebForms.Designer.cs">
+      <DependentUpon>CorteDeCajaWebForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\GenerarPagosForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\GenerarPagosForms.Designer.cs">
+      <DependentUpon>GenerarPagosForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\GenerarPagosWebForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\GenerarPagosWebForms.Designer.cs">
+      <DependentUpon>GenerarPagosWebForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\LoadingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\LoadingForm.Designer.cs">
+      <DependentUpon>LoadingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PagosForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PagosForms.Designer.cs">
+      <DependentUpon>PagosForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrestamosForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrestamosForms.Designer.cs">
+      <DependentUpon>PrestamosForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\ReporteClientesPrestamosForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\ReporteClientesPrestamosForms.Designer.cs">
+      <DependentUpon>ReporteClientesPrestamosForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\ReporteDeCortesForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\ReporteDeCortesForms.Designer.cs">
+      <DependentUpon>ReporteDeCortesForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\ReportePagosRangoFechaForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\ReportePagosRangoFechaForms.Designer.cs">
+      <DependentUpon>ReportePagosRangoFechaForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\UsuariosForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\UsuariosForms.Designer.cs">
+      <DependentUpon>UsuariosForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LoandingForms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoandingForms.Designer.cs">
+      <DependentUpon>LoandingForms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Principal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Principal.Designer.cs">
+      <DependentUpon>Principal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Forms\AltaClientesForms.resx">
+      <DependentUpon>AltaClientesForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AltaCobradorForms.resx">
+      <DependentUpon>AltaCobradorForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AltaPagosForms.resx">
+      <DependentUpon>AltaPagosForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AltaPrestamos.resx">
+      <DependentUpon>AltaPrestamos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AltaUsuariosForms.resx">
+      <DependentUpon>AltaUsuariosForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ClientesForms.resx">
+      <DependentUpon>ClientesForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CobradoresForms.resx">
+      <DependentUpon>CobradoresForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CorteDeCajaForms.resx">
+      <DependentUpon>CorteDeCajaForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CorteDeCajaWebForms.resx">
+      <DependentUpon>CorteDeCajaWebForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\GenerarPagosForms.resx">
+      <DependentUpon>GenerarPagosForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\GenerarPagosWebForms.resx">
+      <DependentUpon>GenerarPagosWebForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\LoadingForm.resx">
+      <DependentUpon>LoadingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PagosForms.resx">
+      <DependentUpon>PagosForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrestamosForms.resx">
+      <DependentUpon>PrestamosForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\ReporteClientesPrestamosForms.resx">
+      <DependentUpon>ReporteClientesPrestamosForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\ReporteDeCortesForms.resx">
+      <DependentUpon>ReporteDeCortesForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\ReportePagosRangoFechaForms.resx">
+      <DependentUpon>ReportePagosRangoFechaForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\UsuariosForms.resx">
+      <DependentUpon>UsuariosForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoandingForms.resx">
+      <DependentUpon>LoandingForms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Principal.resx">
+      <DependentUpon>Principal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\save-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\12451320.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\5969725.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\archipagos.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Cobradores.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Configuracion.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Diario.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Importar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Pagos.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PagosPendientes.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Prestamo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Usuarios.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Salir.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Actualizar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Agregar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Eliminar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\salir2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Usuarios2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="icons8-gestión-de-recursos-68.ico.ico" />
+    <None Include="Resources\Restablecerpago.png" />
+    <None Include="Resources\Sincronizar.png" />
+    <None Include="Resources\cortecloud.png" />
+    <None Include="Resources\pagocloud.png" />
+    <None Include="Resources\Pagar.png" />
+    <None Include="Resources\microsoft-excel-icon-logo-symbol-free-png.png" />
+    <None Include="Resources\Excel.png" />
+    <None Include="Resources\png-clipart-microsoft-excel-computer-icons-xls-spreadsheet-button-text-trademark.png" />
+    <None Include="Resources\co-cortedecaja.png" />
+    <None Include="Resources\272456.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
